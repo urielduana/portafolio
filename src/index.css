@@ -14,9 +14,7 @@
   --face: #f4f3ef;
   --edge: #bdb6af;
   --layer-ink: #978c86;
-  --lead-pulse: #e6e4de;
   --focus: #6b2bff;
-  --email-underline: #6b2bff;
   --slab-shadow: 28px 28px 34px rgba(34, 30, 27, 0.2);
 }
 
@@ -33,10 +31,7 @@
     --face: #e6e4de;
     --edge: #978c86;
     --layer-ink: #978c86;
-    --lead-pulse: #1e1a18;
     --focus: #a98bff;
-    --email-underline: #a98bff;
-    --slab-shadow: 28px 28px 34px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -111,8 +106,7 @@ a:hover {
 }
 
 .wrap {
-  box-sizing: border-box;
-  width: 100%;
+  box-sizing: content-box;
   max-width: 1180px;
   margin: 0 auto;
   padding-left: 24px;
@@ -250,12 +244,12 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: #6b2bff;
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  color: var(--on-accent);
+  color: #ffffff;
 }
 
 .btn-outline {
@@ -271,23 +265,40 @@ a:hover {
 /* ------------------------------------------------------------------ */
 
 .layers {
-  padding: 0;
+  padding-top: 56px;
+  padding-bottom: 72px;
 }
 
 .layers-scroll {
   position: relative;
-  height: 280vh;
 }
 
 .layers-sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
-  box-sizing: border-box;
-  padding: 24px 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 0;
+}
+
+/* Only pin the exploded view when the viewport is tall enough for it (672px
+   of content plus the sticky padding); otherwise everything stays in flow. */
+@media (min-width: 901px) and (min-height: 700px) {
+  .layers {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .layers-scroll {
+    height: 280vh;
+  }
+
+  .layers-sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }
 
 .explode {
@@ -400,7 +411,7 @@ a:hover {
 }
 
 .callout.is-active .lead {
-  background: var(--accent);
+  background: #6b2bff;
 }
 
 .lead i {
@@ -408,7 +419,7 @@ a:hover {
   top: 0;
   height: 1px;
   width: 30%;
-  background: var(--lead-pulse);
+  background: #e6e4de;
   animation: travel 1.8s linear infinite;
 }
 
@@ -690,7 +701,7 @@ a:hover {
   font-weight: 500;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-  border-bottom: 2px solid var(--email-underline);
+  border-bottom: 2px solid #6b2bff;
   align-self: flex-start;
   max-width: 100%;
 }
@@ -744,21 +755,6 @@ a:hover {
 /* ------------------------------------------------------------------ */
 
 @media (max-width: 900px) {
-  .layers {
-    padding-top: 48px;
-    padding-bottom: 64px;
-  }
-
-  .layers-scroll {
-    height: auto;
-  }
-
-  .layers-sticky {
-    position: static;
-    min-height: 0;
-    padding: 0;
-  }
-
   .explode {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -802,8 +798,8 @@ a:hover {
   }
 
   .layers {
-    padding-top: 48px;
-    padding-bottom: 64px;
+    padding-top: 56px;
+    padding-bottom: 72px;
   }
 
   .layers-scroll {
@@ -820,6 +816,15 @@ a:hover {
   .lead i,
   .marquee {
     animation: none;
+  }
+
+  .marquee {
+    width: auto;
+    white-space: normal;
+  }
+
+  .marquee span + span {
+    display: none;
   }
 
   *,

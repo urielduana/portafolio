@@ -14,6 +14,7 @@ export default function LayerStack() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   const isDesktop = useMediaQuery("(min-width: 901px)");
+  const canPin = useMediaQuery("(min-width: 901px) and (min-height: 700px)");
   const scrollRef = useRef<HTMLDivElement>(null);
   const manualUntil = useRef(0);
 
@@ -24,7 +25,7 @@ export default function LayerStack() {
 
   useGSAP(
     () => {
-      if (!isDesktop || reduce || !scrollRef.current) {
+      if (!canPin || reduce || !scrollRef.current) {
         return;
       }
 
@@ -51,7 +52,7 @@ export default function LayerStack() {
     },
     {
       scope: scrollRef,
-      dependencies: [isDesktop, reduce],
+      dependencies: [canPin, reduce],
       revertOnUpdate: true,
     }
   );
@@ -88,19 +89,19 @@ export default function LayerStack() {
                           gridTemplateColumns: layer.cols,
                           gridTemplateRows: layer.rows,
                         }}
-                        animate={
+                        animate={{
+                          y: on ? -14 : 0,
+                          rotateX: 58,
+                          rotateZ: -45,
+                        }}
+                        transition={
                           reduce
-                            ? undefined
+                            ? { duration: 0 }
                             : {
-                                y: on ? -14 : 0,
-                                rotateX: 58,
-                                rotateZ: -45,
+                                duration: 0.45,
+                                ease: [0.2, 0.8, 0.2, 1],
                               }
                         }
-                        transition={{
-                          duration: 0.45,
-                          ease: [0.2, 0.8, 0.2, 1],
-                        }}
                       >
                         {layer.cells.map((cell, cellIndex) => (
                           <i
