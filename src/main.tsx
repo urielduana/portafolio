@@ -1,16 +1,11 @@
+import React from "react";
 import ReactDOM from "react-dom/client";
-import Index from "./pages/Index/Index";
+import "@fontsource-variable/schibsted-grotesk";
 import "./index.css";
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { NextUIProvider } from "@nextui-org/react";
+import App from "./App";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <NextUIProvider>
-    <BrowserRouter>
-      <Routes>
-        <Route path="/portafolio/" element={<Index />} />
-      </Routes>
-    </BrowserRouter>
-  </NextUIProvider>
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
 );
