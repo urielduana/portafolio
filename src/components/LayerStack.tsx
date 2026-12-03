@@ -15,6 +15,12 @@ export default function LayerStack() {
   const reduce = useReducedMotion();
   const isDesktop = useMediaQuery("(min-width: 901px)");
   const scrollRef = useRef<HTMLDivElement>(null);
+  const manualUntil = useRef(0);
+
+  const pick = (index: number) => {
+    manualUntil.current = performance.now() + 1500;
+    setActive(index);
+  };
 
   useGSAP(
     () => {
@@ -27,6 +33,10 @@ export default function LayerStack() {
         start: "top top",
         end: "bottom bottom",
         onUpdate: (self) => {
+          if (performance.now() < manualUntil.current) {
+            return;
+          }
+
           const next = Math.min(
             layers.length - 1,
             Math.floor(self.progress * layers.length)
@@ -127,9 +137,9 @@ export default function LayerStack() {
                   type="button"
                   className={`callout ${placements[index]}${on ? " is-active" : ""}`}
                   aria-pressed={on}
-                  onMouseEnter={() => setActive(index)}
-                  onFocus={() => setActive(index)}
-                  onClick={() => setActive(index)}
+                  onMouseEnter={() => pick(index)}
+                  onFocus={() => pick(index)}
+                  onClick={() => pick(index)}
                 >
                   {content}
                 </button>
