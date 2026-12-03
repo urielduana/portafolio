@@ -8,7 +8,8 @@ One-page portfolio for Uriel Duana, built around the "Porcelana" palette
 
 - React 18 + TypeScript
 - Vite 4 (`base: "/portafolio/"`)
-- Tailwind CSS 3 (preflight and utilities)
+- Tailwind CSS 3 remains in the toolchain (design contract) but is not
+  active: `src/index.css` has no `@tailwind` directives, so it emits no CSS
 - `motion` for entrances, reveals and layer transitions
 - `lenis` for smooth scrolling (anchor links keep working)
 - `gsap` + ScrollTrigger for the pinned desktop layer stack
