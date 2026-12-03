@@ -50,8 +50,8 @@ export function useLenis(): void {
         return;
       }
 
-      const target = document.querySelector(hash);
-      if (!(target instanceof HTMLElement)) {
+      const target = document.getElementById(hash.slice(1));
+      if (!target) {
         return;
       }
 
@@ -73,13 +73,16 @@ export function useLenis(): void {
     const initialHash = window.location.hash;
     let alignFrame = 0;
     let alignTimer = 0;
+    let removeAlignListeners = () => {};
 
     if (initialHash && initialHash !== "#") {
-      const target = document.querySelector(initialHash);
+      const target = document.getElementById(initialHash.slice(1));
 
-      if (target instanceof HTMLElement) {
+      if (target) {
+        let cancelled = false;
+
         const align = () => {
-          if (disposed) {
+          if (disposed || cancelled) {
             return;
           }
           if (lenis) {
@@ -88,6 +91,32 @@ export function useLenis(): void {
             target.scrollIntoView({ block: "start" });
           }
         };
+
+        // Late realigns must not fight a visitor who already started
+        // scrolling, so the first interaction cancels them for good.
+        const alignEvents = [
+          "wheel",
+          "touchstart",
+          "keydown",
+          "pointerdown",
+        ] as const;
+
+        const stopAlign = () => {
+          cancelled = true;
+          cancelAnimationFrame(alignFrame);
+          clearTimeout(alignTimer);
+          removeAlignListeners();
+        };
+
+        removeAlignListeners = () => {
+          for (const event of alignEvents) {
+            window.removeEventListener(event, stopAlign);
+          }
+        };
+
+        for (const event of alignEvents) {
+          window.addEventListener(event, stopAlign, { passive: true });
+        }
 
         alignFrame = requestAnimationFrame(() => {
           alignFrame = requestAnimationFrame(align);
@@ -99,6 +128,7 @@ export function useLenis(): void {
 
     return () => {
       disposed = true;
+      removeAlignListeners();
       document.removeEventListener("click", onClick);
       cancelAnimationFrame(frame);
       cancelAnimationFrame(alignFrame);

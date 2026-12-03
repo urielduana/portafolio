@@ -105,6 +105,13 @@ a:hover {
   border-radius: 2px;
 }
 
+/* Anchors move focus to the destination section so the next Tab continues
+   from there. The section itself should not draw a focus ring; links and
+   buttons above keep theirs. */
+section[tabindex="-1"] {
+  outline: none;
+}
+
 .wrap {
   box-sizing: content-box;
   max-width: 1180px;
