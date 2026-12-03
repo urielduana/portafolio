@@ -126,6 +126,10 @@ a:hover {
   line-height: 1.02;
 }
 
+.settle {
+  display: block;
+}
+
 .accent {
   color: var(--accent);
 }
