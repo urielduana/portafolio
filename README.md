@@ -1,8 +1,8 @@
 # Uriel Duana — Portfolio
 
 One-page portfolio for Uriel Duana, built around the "Porcelana" palette
-(porcelain, taupe and violet) with a "Nocturno" variant that follows
-`prefers-color-scheme`.
+(porcelain, taupe and violet). The light palette is fixed: the site looks the
+same whatever the system color preference is.
 
 ## Stack
 

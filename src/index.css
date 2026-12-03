@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ */
-/* Tokens: Porcelana by default, Nocturno with prefers-color-scheme     */
+/* Tokens: Porcelana, fixed regardless of the system preference        */
 /* ------------------------------------------------------------------ */
 
 :root {
@@ -16,23 +16,6 @@
   --layer-ink: #978c86;
   --focus: #6b2bff;
   --slab-shadow: 28px 28px 34px rgba(34, 30, 27, 0.2);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-
-    --bg: #1e1a18;
-    --fg: #e6e4de;
-    --muted: #b3a8a1;
-    --line: #564c46;
-    --accent: #a98bff;
-    --on-accent: #221e1b;
-    --face: #e6e4de;
-    --edge: #978c86;
-    --layer-ink: #978c86;
-    --focus: #a98bff;
-  }
 }
 
 /* ------------------------------------------------------------------ */
