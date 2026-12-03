@@ -1,26 +1,40 @@
-# My Portfolio
+# Uriel Duana — Portfolio
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+One-page portfolio for Uriel Duana, built around the "Porcelana" palette
+(porcelain, taupe and violet) with a "Nocturno" variant that follows
+`prefers-color-scheme`.
 
-A simple portfolio showcasing my projects and skills. Built using React, Vite, and Next UI.
+## Stack
 
-This portfolio showcases a collection of projects I've worked on and highlights my skills and expertise. It is built using modern web development technologies like React, Vite, and Next UI for a smooth and responsive user experience.
+- React 18 + TypeScript
+- Vite 4 (`base: "/portafolio/"`)
+- Tailwind CSS 3 (preflight and utilities)
+- `motion` for entrances, reveals and layer transitions
+- `lenis` for smooth scrolling (anchor links keep working)
+- `gsap` + ScrollTrigger for the pinned desktop layer stack
+- Schibsted Grotesk, self-hosted through `@fontsource-variable/schibsted-grotesk`
 
-## Installation
+## Commands
 
-1. Clone the repository: `git clone https://github.com/yourusername/yourrepository.git`
-2. Navigate to the project directory: `cd yourrepository`
-3. Install dependencies: `npm install`
+```bash
+npm install
+npm run dev
+npm run build
+npm run lint
+npm run preview
+npm run deploy
+```
 
-## Usage
+`npm run build` type-checks with `tsc` and emits the site to `dist/`.
 
-1. Start the development server: `npm run dev`
-2. Open your browser and navigate to `http://localhost:3000`
+## Structure
 
-## Contributing
-
-Contributions are welcome! Please fork the repository and submit a pull request.
+- `src/data/*.ts` — typed layers, projects, jobs, education and profile data.
+- `src/components/` — header, hero, layer stack, marquee, experience,
+  projects, about and contact sections.
+- `src/index.css` — design tokens, layout and motion.
+- `public/` — favicon and the downloadable CV.
 
 ## License
 
-This project is open source and available under the [MIT License](https://opensource.org/licenses/MIT).
+MIT.
